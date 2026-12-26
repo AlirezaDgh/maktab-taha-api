@@ -7,7 +7,7 @@ namespace MaktabTaha.Application.Features.medicalPensionPay.Command.Create
 {
     public class CreateMedicalPensionPayCommand : IRequest<OperationResult<bool>>
     {
-        public List<CreateMedicalPensionDTO> CreateList { get; set; }
+        public List<CreateMedicalPensionPayDTO> CreateList { get; set; }
 
     }
 }

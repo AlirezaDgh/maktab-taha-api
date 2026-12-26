@@ -1,6 +1,6 @@
 ﻿namespace MaktabTaha.Application.DTO_s.medicalPensionPay.Create
 {
-    public class CreateMedicalPensionDTO
+    public class CreateMedicalPensionPayDTO
     {
         public int MedicalPensionId { get; set; }
         public string PayDate { get; set; }
