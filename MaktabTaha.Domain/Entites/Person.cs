@@ -34,8 +34,6 @@ namespace MaktabTaha.Domain.Entites
         public Skill Skill { get; set; }
         public string Interest { get; set; }
         public string Wish { get; set; }
-        public int DependancyStatusId { get; set; }
-        public DependancyStatus DependancyStatus { get; set; }
         public int EducationStatusId { get; set; }
         public EducationStatus EducationStatus { get; set; }
         public int EducationLevelId { get; set; }

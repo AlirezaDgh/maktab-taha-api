@@ -30,7 +30,6 @@ namespace MaktabTaha.Application.DTO_s.person.Single
         public int SkillId { get; set; }
         public string Interest { get; set; }
         public string Wish { get; set; }
-        public int DependancyStatusId { get; set; }
         public int EducationStatusId { get; set; }
         public int EducationLevelId { get; set; }
         public string AverageScore { get; set; }

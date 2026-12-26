@@ -23,6 +23,7 @@ namespace MaktabTaha.Domain.Entites
         public Relation Relation { get; set; }
         
         //بچه از یک سنی به بعد از تحت تکفل بودن، درمی‌آید ولی هنوز اعضای پرونده هست
-        public int IsDependent { get; set; }
+        public int DependancyStatusId { get; set; }
+        public DependancyStatus DependancyStatus { get; set; }
     }
 }

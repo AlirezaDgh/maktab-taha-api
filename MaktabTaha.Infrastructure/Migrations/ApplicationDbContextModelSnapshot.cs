@@ -1337,14 +1337,14 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("DependancyStatusId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
-
-                    b.Property<int>("IsDependent")
-                        .HasColumnType("int");
 
                     b.Property<int>("PersonId")
                         .HasColumnType("int");
@@ -1358,6 +1358,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CaseId");
+
+                    b.HasIndex("DependancyStatusId");
 
                     b.HasIndex("PersonId");
 
@@ -1937,9 +1939,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("DependancyStatusId")
-                        .HasColumnType("int");
-
                     b.Property<int>("EducationLevelId")
                         .HasColumnType("int");
 
@@ -2067,8 +2066,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("BirthCityId");
 
                     b.HasIndex("BirthProvinceId");
-
-                    b.HasIndex("DependancyStatusId");
 
                     b.HasIndex("EducationLevelId");
 
@@ -2697,6 +2694,12 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.DependancyStatus", "DependancyStatus")
+                        .WithMany()
+                        .HasForeignKey("DependancyStatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MaktabTaha.Domain.Entites.Person", "Person")
                         .WithMany("CasePersons")
                         .HasForeignKey("PersonId")
@@ -2710,6 +2713,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Case");
+
+                    b.Navigation("DependancyStatus");
 
                     b.Navigation("Person");
 
@@ -2998,12 +3003,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.DependancyStatus", "DependancyStatus")
-                        .WithMany()
-                        .HasForeignKey("DependancyStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.EducationLevel", "EducationLevel")
                         .WithMany()
                         .HasForeignKey("EducationLevelId")
@@ -3085,8 +3084,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("BirthCity");
 
                     b.Navigation("BirthProvince");
-
-                    b.Navigation("DependancyStatus");
 
                     b.Navigation("EducationLevel");
 

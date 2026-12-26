@@ -10,6 +10,6 @@ namespace MaktabTaha.Application.DTO_s.casePerson.Create
     {
         public int PersonId { get; set; }
         public int RelationId { get; set; }
-        public int IsDependent { get; set; }    
+        public int DependancyStatusId { get; set; }    
     }
 }

@@ -80,12 +80,6 @@ namespace MaktabTaha.Infrastructure.Mapping.person
             builder.Property(x => x.Interest).HasMaxLength(50);
             builder.Property(x => x.Wish).HasMaxLength(50);
 
-            builder.Property(x => x.DependancyStatusId);
-            builder.HasOne(x => x.DependancyStatus)
-                .WithMany()
-                .HasForeignKey(x => x.DependancyStatusId)
-                .OnDelete(DeleteBehavior.Cascade);
-
             builder.Property(x => x.EducationLevelId);
             builder.HasOne(x => x.EducationLevel)
                 .WithMany()

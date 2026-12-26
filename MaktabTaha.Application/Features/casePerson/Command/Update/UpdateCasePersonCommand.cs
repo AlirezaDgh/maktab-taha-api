@@ -16,7 +16,7 @@ namespace MaktabTaha.Application.Features.casePerson.Command.Update
         public int CaseId { get; set; }
         public int PersonId { get; set; }
         public int RelationId { get; set; }
-        public int IsDependent { get; set; }
+        public int DependancyStatusId { get; set; }
 
     }
 }

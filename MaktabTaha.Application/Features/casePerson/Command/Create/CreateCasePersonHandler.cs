@@ -67,7 +67,7 @@ namespace MaktabTaha.Application.Features.casePerson.Command.Create
                     CaseId = request.CaseId,
                     PersonId = item.PersonId,
                     RelationId = item.RelationId,
-                    IsDependent = item.IsDependent
+                    DependancyStatusId = item.DependancyStatusId
                 };
 
                 await _repository.Create(casePerson);

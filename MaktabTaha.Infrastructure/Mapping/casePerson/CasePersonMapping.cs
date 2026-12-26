@@ -1,4 +1,5 @@
 ﻿using MaktabTaha.Domain.Entites;
+using MaktabTaha.Domain.Entites.BaseEntities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -33,6 +34,13 @@ namespace MaktabTaha.Infrastructure.Mapping.casePerson
             builder.HasOne(x => x.Relation)
                 .WithMany(x => x.CasePersons)
                 .HasForeignKey(x => x.RelationId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+
+            builder.Property(x => x.DependancyStatusId);
+            builder.HasOne(x => x.DependancyStatus)
+                .WithMany()
+                .HasForeignKey(x => x.DependancyStatusId)
                 .OnDelete(DeleteBehavior.Cascade);
         }
     }
