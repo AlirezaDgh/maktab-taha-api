@@ -138,7 +138,6 @@
     <Folder Include="Features\baseEntities\unemploymentReason\Command\Delete\" />
     <Folder Include="Features\baseEntities\unemploymentReason\Command\Update\" />
     <Folder Include="Features\baseEntities\unemploymentReason\Query\Single\" />
-    <Folder Include="Features\medicalPensionPay\Query\Single\" />
   </ItemGroup>
 
 </Project>
