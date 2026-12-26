@@ -11,5 +11,10 @@ namespace MaktabTaha.Infrastructure.Repositories
         {
             _context = context;
         }
+
+        public async Task<List<MedicalPensionPay>> GetMedicalPensionPaysForNotPaid(int medicalPensionId)
+        {
+            return await _context.MedicalPensionPay.Where(x => x.MedicalPensionId == medicalPensionId).ToListAsync();
+        }
     }
 }
