@@ -59,6 +59,7 @@ namespace MaktabTaha.Infrastructure
         public DbSet<MedicalPension> MedicalPension { get; set; }
         public DbSet<MedicalPensionPay> MedicalPensionPay { get; set; }
         public DbSet<MedicalTemporary> MedicalTemporary { get; set; }
+        public DbSet<MedicalCostTypes> MedicalCostTypes { get; set; }
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {

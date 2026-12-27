@@ -674,6 +674,36 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.ToTable("MaritalStatus");
                 });
 
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.BaseEntities.MedicalCostTypes", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("MedicalCostTypesName")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MedicalCostTypes");
+                });
+
             modelBuilder.Entity("MaktabTaha.Domain.Entites.BaseEntities.MohagheghIdea", b =>
                 {
                     b.Property<int>("Id")
