@@ -22,13 +22,15 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICaseDonorHelpsTasvibRepository _caseDonorHelpsTasvibRepository;
         private readonly IMedicalPensionRepository _medicalPensionRepository;
-        public TasvibManagerAcceptHandler(ITasvibRepository tasvibRepository, ILifePensionRepository lifePensionRepository, IUnitOfWork unitOfWork, ICaseDonorHelpsTasvibRepository caseDonorHelpsTasvibRepository, IMedicalPensionRepository medicalPensionRepository)
+        private readonly IMedicalTemporaryRepository _medicalTemporaryRepository;
+        public TasvibManagerAcceptHandler(ITasvibRepository tasvibRepository, ILifePensionRepository lifePensionRepository, IUnitOfWork unitOfWork, ICaseDonorHelpsTasvibRepository caseDonorHelpsTasvibRepository, IMedicalPensionRepository medicalPensionRepository, IMedicalTemporaryRepository medicalTemporaryRepository)
         {
             _tasvibRepository = tasvibRepository;
             _lifePensionRepository = lifePensionRepository;
             _unitOfWork = unitOfWork;
             _caseDonorHelpsTasvibRepository = caseDonorHelpsTasvibRepository;
             _medicalPensionRepository = medicalPensionRepository;
+            _medicalTemporaryRepository = medicalTemporaryRepository;
         }
 
         public async Task<OperationResult<Tasvib>> Handle(TasvibManagerAcceptCommand request, CancellationToken cancellationToken)
@@ -61,7 +63,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                     }
 
 
-                                var lifePension = new LifePension
+                                    var lifePension = new LifePension
                                     {
                                         TasvibDate = tasvib.TasvibDate,
                                         TasvibId = tasvib.Id,
@@ -99,6 +101,22 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                         MedicalPensionStatus = ActiveStatusEnum.Active
                                     };
                                     await _medicalPensionRepository.CreateNoSave(medicalPension);
+                                }
+
+                                else if (group.Key == 3)
+                                {
+                                    var medicalTemporary = new MedicalTemporary
+                                    {
+                                        //TasvibId = tasvib.Id,
+                                        //CaseNumber = tasvib.CaseNumber,
+                                        //ApproveDate = PersianDateHelper.FromGregorianDateTime(tasvib.TasvibDate),
+                                        //MoneyAmount = group.Select(x => x.MoneyAmount).FirstOrDefault(),
+                                        //PatientNationalCode = ,
+                                        //CostType = ,
+                                        //MedicalTemporaryStatus = ActiveStatusEnum.Active,
+                                        //MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
+                                    };
+                                    await _medicalTemporaryRepository.CreateNoSave(medicalTemporary);
                                 }
 
                             }

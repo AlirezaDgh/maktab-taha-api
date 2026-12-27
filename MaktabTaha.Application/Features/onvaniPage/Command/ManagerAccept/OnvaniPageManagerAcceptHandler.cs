@@ -16,14 +16,16 @@ namespace MaktabTaha.Application.Features.onvaniPage.Command.ManagerAccept
         private readonly IMedicalPensionRepository _medicalPensionRepository;
         private readonly ICaseDonorHelpsOnvaniRepository _caseDonorHelpsOnvaniRepository;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMedicalTemporaryRepository _medicalTemporaryRepository;
 
-        public OnvaniPageManagerAcceptHandler(IOnvaniPageRepository repository, IMapper mapper, IMedicalPensionRepository medicalPensionRepository, ICaseDonorHelpsOnvaniRepository caseDonorHelpsOnvaniRepository, IUnitOfWork unitOfWork)
+        public OnvaniPageManagerAcceptHandler(IOnvaniPageRepository repository, IMapper mapper, IMedicalPensionRepository medicalPensionRepository, ICaseDonorHelpsOnvaniRepository caseDonorHelpsOnvaniRepository, IUnitOfWork unitOfWork, IMedicalTemporaryRepository medicalTemporaryRepository)
         {
             _onvaniPageRepository = repository;
             _mapper = mapper;
             _medicalPensionRepository = medicalPensionRepository;
             _caseDonorHelpsOnvaniRepository = caseDonorHelpsOnvaniRepository;
             _unitOfWork = unitOfWork;
+            _medicalTemporaryRepository = medicalTemporaryRepository;
         }
 
         public async Task<OperationResult<OnvaniPage>> Handle(OnvaniPageManagerAcceptCommand request, CancellationToken cancellationToken)
@@ -65,6 +67,23 @@ namespace MaktabTaha.Application.Features.onvaniPage.Command.ManagerAccept
                                     MedicalPensionStatus = ActiveStatusEnum.Active
                                 };
                                 await _medicalPensionRepository.CreateNoSave(medicalPension);
+                            }
+
+                            if (group.Key == 3) // درمان مقطعی 
+                            {
+                                var medicalTemporary = new MedicalTemporary
+                                {
+                                    //OnvaniPageId = onvaniPage.Id,
+                                    //CaseNumber = onvaniPage.CaseNumber,
+                                    //ApproveDate = PersianDateHelper.FromGregorianDateTime(onvaniPage.RequestDate),
+                                    //MoneyAmount = group.Select(x => x.MoneyAmount).FirstOrDefault(),
+                                    //PatientNationalCode = ,
+                                    //CostType = ,
+                                    //MedicalTemporaryStatus = ActiveStatusEnum.Active,
+                                    //MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
+
+                                };
+                                await _medicalTemporaryRepository.CreateNoSave(medicalTemporary);
                             }
                         }
 
