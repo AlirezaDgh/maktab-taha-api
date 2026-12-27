@@ -65,7 +65,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
 
                                     var lifePension = new LifePension
                                     {
-                                        TasvibDate = tasvib.TasvibDate,
+                                        TasvibDate = DateTime.Now,
                                         TasvibId = tasvib.Id,
                                         CaseNumber = tasvib.CaseNumber,
                                         MonthlyMoneyAmount = group.Sum(x => x.MoneyAmount),
@@ -87,7 +87,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
 
                                     var medicalPension = new MedicalPension
                                     {
-                                        ApproveDate = PersianDateHelper.FromGregorianDateTime(tasvib.TasvibDate),
+                                        ApproveDate = PersianDateHelper.FromGregorianDateTime(DateTime.Now),
                                         TasvibId = tasvib.Id,
                                         CaseNumber = tasvib.CaseNumber,
                                         MonthlyMoneyAmount = group.Sum(x => x.MoneyAmount),
@@ -98,7 +98,8 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                         FinishDate = PersianDateHelper.FromGregorianDateTime(
                                             group.First().ToDate.Value
                                         ),
-                                        MedicalPensionStatus = ActiveStatusEnum.Active
+                                        MedicalPensionStatus = ActiveStatusEnum.Active,
+                                        MedicalCostTypesId = group.Select(x => x.MedicalCostTypesId).FirstOrDefault(),
                                     };
                                     await _medicalPensionRepository.CreateNoSave(medicalPension);
                                 }
@@ -107,14 +108,14 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                 {
                                     var medicalTemporary = new MedicalTemporary
                                     {
-                                        //TasvibId = tasvib.Id,
-                                        //CaseNumber = tasvib.CaseNumber,
-                                        //ApproveDate = PersianDateHelper.FromGregorianDateTime(tasvib.TasvibDate),
-                                        //MoneyAmount = group.Select(x => x.MoneyAmount).FirstOrDefault(),
-                                        //PatientNationalCode = ,
-                                        //CostType = ,
-                                        //MedicalTemporaryStatus = ActiveStatusEnum.Active,
-                                        //MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
+                                        TasvibId = tasvib.Id,
+                                        CaseNumber = tasvib.CaseNumber,
+                                        ApproveDate = PersianDateHelper.FromGregorianDateTime(DateTime.Now),
+                                        MoneyAmount = group.Select(x => x.MoneyAmount).FirstOrDefault(),
+                                        PatientNationalCode = group.SelectMany(x => x.Case.CasePersons.Select(x => x.Person.NationalCode)).FirstOrDefault(),
+                                        MedicalCostTypesId = group.Select(x => x.MedicalCostTypesId).FirstOrDefault(),
+                                        MedicalTemporaryStatus = ActiveStatusEnum.Active,
+                                        MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
                                     };
                                     await _medicalTemporaryRepository.CreateNoSave(medicalTemporary);
                                 }

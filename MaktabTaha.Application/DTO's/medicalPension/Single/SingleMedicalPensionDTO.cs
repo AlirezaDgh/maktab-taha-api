@@ -13,5 +13,7 @@ namespace MaktabTaha.Application.DTO_s.medicalPension.Single
         public string FinishDate { get; set; }
         public string MedicalPensionStatus { get; set; }
         public string? NotActiveReason { get; set; }
+        public int? MedicalCostTypesId { get; set; }
+        public string? MedicalCostTypesName { get; set; }
     }
 }

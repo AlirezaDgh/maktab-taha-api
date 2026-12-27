@@ -1,4 +1,5 @@
 ﻿using MaktabTaha.Domain.Common;
+using MaktabTaha.Domain.Entites.BaseEntities;
 using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 
 namespace MaktabTaha.Domain.Entites
@@ -15,6 +16,11 @@ namespace MaktabTaha.Domain.Entites
         public string ApproveDate { get; set; } // تاریخ تصویب
         public string CaseNumber { get; set; }
         public Case Case { get; set; }
+
+        public int? MedicalCostTypesId { get; set; }
+        public MedicalCostTypes? MedicalCostTypes { get; set; }
+
+
         public decimal MonthlyMoneyAmount { get; set; }
         public string StartDate { get; set; }
         public string FinishDate { get; set; }

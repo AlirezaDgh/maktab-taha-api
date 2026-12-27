@@ -37,7 +37,12 @@ namespace MaktabTaha.Infrastructure.Mapping.medicalTemporary
 
             builder.Property(x => x.MoneyAmount);
             builder.Property(x => x.PatientNationalCode).HasMaxLength(10);
-            builder.Property(x => x.CostType).HasMaxLength(50);
+
+            builder.Property(x => x.MedicalCostTypesId);
+            builder.HasOne(x => x.MedicalCostTypes)
+                .WithMany()
+                .HasForeignKey(x => x.MedicalCostTypesId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             builder.Property(x => x.MedicalTemporaryStatus)
                 .HasConversion(

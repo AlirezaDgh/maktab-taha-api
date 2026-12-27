@@ -85,7 +85,9 @@ namespace MaktabTaha.Infrastructure.Repositories
                     ? null
                     : x.MedicalPension.MedicalPensionStatus == ActiveStatusEnum.Active
                         ? "فعال"
-                        : "غیر فعال"
+                        : "غیر فعال",
+                    MedicalCostTypesId = x.MedicalPension.MedicalCostTypesId,
+                    MedicalCostTypesName = x.MedicalPension.MedicalCostTypes.MedicalCostTypesName
 
                 }).ToListAsync();
         }

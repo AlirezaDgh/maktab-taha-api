@@ -10,5 +10,7 @@
         public int Year { get; set; }
         public int Month { get; set; }
         public int Stage { get; set; }
+        public int? MedicalCostTypesId { get; set; }
+        public string? MedicalCostTypesName { get; set; }
     }
 }

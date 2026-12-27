@@ -57,6 +57,12 @@ namespace MaktabTaha.Infrastructure.Mapping.medicalPension
 
             builder.Property(x => x.NotActiveReason).HasMaxLength(200);
 
+            builder.Property(x => x.MedicalCostTypesId);
+            builder.HasOne(x => x.MedicalCostTypes)
+                .WithMany()
+                .HasForeignKey(x => x.MedicalCostTypesId)
+                .OnDelete(DeleteBehavior.Cascade);
+
 
         }
     }

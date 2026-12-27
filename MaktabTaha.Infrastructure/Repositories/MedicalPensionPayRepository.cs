@@ -67,7 +67,10 @@ namespace MaktabTaha.Infrastructure.Repositories
                         Money = x.MedicalPension.MonthlyMoneyAmount,
                         Year = Filters.Year,
                         Month = Filters.Month,
-                        Stage = Filters.Year * 100 + Filters.Month
+                        Stage = Filters.Year * 100 + Filters.Month,
+                        MedicalCostTypesId = x.MedicalPension.MedicalCostTypesId,
+                        MedicalCostTypesName = x.MedicalPension.MedicalCostTypes.MedicalCostTypesName
+                        
                     };
                 })
                 .ToList();

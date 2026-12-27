@@ -1,4 +1,5 @@
 ﻿using MaktabTaha.Domain.Common;
+using MaktabTaha.Domain.Entites.BaseEntities;
 using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 
 namespace MaktabTaha.Domain.Entites
@@ -21,7 +22,9 @@ namespace MaktabTaha.Domain.Entites
 
         public decimal MoneyAmount { get; set; }
         public string PatientNationalCode { get; set; } // کد ملی بیمار
-        public string CostType { get; set; } // نوع هزینه
+
+        public int? MedicalCostTypesId { get; set; }
+        public MedicalCostTypes? MedicalCostTypes { get; set; } // نوع هزینه
 
         public ActiveStatusEnum MedicalTemporaryStatus { get; set; } // وضعیت: فعال یا غیر فعال
 

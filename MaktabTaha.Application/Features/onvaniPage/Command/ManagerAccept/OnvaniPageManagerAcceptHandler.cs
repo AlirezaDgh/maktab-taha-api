@@ -53,7 +53,7 @@ namespace MaktabTaha.Application.Features.onvaniPage.Command.ManagerAccept
 
                                 var medicalPension = new MedicalPension
                                 {
-                                    ApproveDate = PersianDateHelper.FromGregorianDateTime(onvaniPage.RequestDate),
+                                    ApproveDate = PersianDateHelper.FromGregorianDateTime(DateTime.Now),
                                     OnvaniPageId = onvaniPage.Id,
                                     CaseNumber = onvaniPage.CaseNumber,
                                     MonthlyMoneyAmount = group.Sum(x => x.MoneyAmount),
@@ -64,7 +64,8 @@ namespace MaktabTaha.Application.Features.onvaniPage.Command.ManagerAccept
                                     FinishDate = PersianDateHelper.FromGregorianDateTime(
                                         group.First().ToDate.Value
                                     ),
-                                    MedicalPensionStatus = ActiveStatusEnum.Active
+                                    MedicalPensionStatus = ActiveStatusEnum.Active,
+                                    MedicalCostTypesId = group.Select(x => x.MedicalCostTypesId).FirstOrDefault(),
                                 };
                                 await _medicalPensionRepository.CreateNoSave(medicalPension);
                             }
@@ -73,14 +74,14 @@ namespace MaktabTaha.Application.Features.onvaniPage.Command.ManagerAccept
                             {
                                 var medicalTemporary = new MedicalTemporary
                                 {
-                                    //OnvaniPageId = onvaniPage.Id,
-                                    //CaseNumber = onvaniPage.CaseNumber,
-                                    //ApproveDate = PersianDateHelper.FromGregorianDateTime(onvaniPage.RequestDate),
-                                    //MoneyAmount = group.Select(x => x.MoneyAmount).FirstOrDefault(),
-                                    //PatientNationalCode = ,
-                                    //CostType = ,
-                                    //MedicalTemporaryStatus = ActiveStatusEnum.Active,
-                                    //MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
+                                    OnvaniPageId = onvaniPage.Id,
+                                    CaseNumber = onvaniPage.CaseNumber,
+                                    ApproveDate = PersianDateHelper.FromGregorianDateTime(DateTime.Now),
+                                    MoneyAmount = group.Where(x => x.OnvaniPageId == onvaniPage.Id).Select(x => x.MoneyAmount).FirstOrDefault(),
+                                    PatientNationalCode = group.SelectMany(x => x.Case.CasePersons.Select(x => x.Person.NationalCode)).FirstOrDefault(),
+                                    MedicalCostTypesId = group.Select(x => x.MedicalCostTypesId).FirstOrDefault(),
+                                    MedicalTemporaryStatus = ActiveStatusEnum.Active,
+                                    MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
 
                                 };
                                 await _medicalTemporaryRepository.CreateNoSave(medicalTemporary);

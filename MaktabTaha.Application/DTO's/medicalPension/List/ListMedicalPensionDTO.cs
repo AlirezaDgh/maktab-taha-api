@@ -14,5 +14,7 @@ namespace MaktabTaha.Application.DTO_s.medicalPension.List
         public string StartDate { get; set; }
         public string FinishDate { get; set; }
         public string MedicalPensionStatus { get; set; }
+        public int? MedicalCostTypesId { get; set; }
+        public string? MedicalCostTypesName { get; set; }
     }
 }

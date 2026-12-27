@@ -11,5 +11,6 @@ namespace MaktabTaha.Application.Features.medicalPension.Command.Update
         public string? FinishDate { get; set; }
         public ActiveStatusEnum? MedicalPensionStatus { get; set; }
         public string? NotActiveReason { get; set; }
+
     }
 }
