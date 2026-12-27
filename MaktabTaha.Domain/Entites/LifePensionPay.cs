@@ -3,6 +3,7 @@ using Microsoft.VisualBasic;
 
 namespace MaktabTaha.Domain.Entites
 {
+    // پرداخت مستمری معیشتی
     public class LifePensionPay : BaseEntity<int>
     {
         // Id این جدول شماره مستمری پرداخت است

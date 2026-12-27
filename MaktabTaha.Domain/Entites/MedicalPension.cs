@@ -3,6 +3,7 @@ using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 
 namespace MaktabTaha.Domain.Entites
 {
+    // مستمری درمان
     public class MedicalPension : BaseEntity<int>
     {
         // شماره درمان همان Id در BaseEntity است
@@ -17,7 +18,7 @@ namespace MaktabTaha.Domain.Entites
         public decimal MonthlyMoneyAmount { get; set; }
         public string StartDate { get; set; }
         public string FinishDate { get; set; }
-        public MedicalPensionStatusEnum MedicalPensionStatus { get; set; }
+        public ActiveStatusEnum MedicalPensionStatus { get; set; }
         public string? NotActiveReason { get; set; }
     }
 }

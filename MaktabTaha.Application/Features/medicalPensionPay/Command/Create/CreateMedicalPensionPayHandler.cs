@@ -30,7 +30,7 @@ namespace MaktabTaha.Application.Features.medicalPensionPay.Command.Create
                 var medicalPensionPays = await _medicalPensionPayRepository.GetMedicalPensionPaysForNotPaid(item.MedicalPensionId);
                 var PaidMedicalPension = medicalPensionPays.Any(x => x.Stage == item.Stage);
 
-                if (medicalPension.MedicalPensionStatus == MedicalPensionStatusEnum.Active && !PaidMedicalPension)
+                if (medicalPension.MedicalPensionStatus == ActiveStatusEnum.Active && !PaidMedicalPension)
                 {
 
                     var medicalPensionPay = new MedicalPensionPay

@@ -447,7 +447,7 @@ namespace MaktabTaha.Application.Profiles
                 .ForMember(
                     dest => dest.MedicalPensionStatus,
                     opt => opt.MapFrom(src =>
-                        src.MedicalPensionStatus == MedicalPensionStatusEnum.Active
+                        src.MedicalPensionStatus == ActiveStatusEnum.Active
                             ? "فعال"
                             : "غیرفعال"
                     )

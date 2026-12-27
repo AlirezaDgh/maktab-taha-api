@@ -18,7 +18,7 @@ namespace MaktabTaha.Infrastructure.Repositories
         public async Task<List<ListMedicalPensionPayDTO>> GetMedicalPensionPayList(SearchMedicalPensionPayDTO Filters)
         {
             var query = _context.MedicalPension
-                .Where(x => x.MedicalPensionStatus == MedicalPensionStatusEnum.Active)
+                .Where(x => x.MedicalPensionStatus == ActiveStatusEnum.Active)
                 .AsNoTracking();
 
 

@@ -96,7 +96,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                         FinishDate = PersianDateHelper.FromGregorianDateTime(
                                             group.First().ToDate.Value
                                         ),
-                                        MedicalPensionStatus = MedicalPensionStatusEnum.Active
+                                        MedicalPensionStatus = ActiveStatusEnum.Active
                                     };
                                     await _medicalPensionRepository.CreateNoSave(medicalPension);
                                 }

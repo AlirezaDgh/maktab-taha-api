@@ -2,6 +2,7 @@
 
 namespace MaktabTaha.Domain.Entites
 {
+    // پرداخت مستمری درمان
     public class MedicalPensionPay : BaseEntity<int>
     {
         // Id این جدول شماره مستمری پرداخت درمان است

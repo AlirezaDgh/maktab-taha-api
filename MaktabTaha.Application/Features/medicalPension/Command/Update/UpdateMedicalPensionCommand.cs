@@ -9,7 +9,7 @@ namespace MaktabTaha.Application.Features.medicalPension.Command.Update
     {
         public int Id { get; set; }
         public string? FinishDate { get; set; }
-        public MedicalPensionStatusEnum? MedicalPensionStatus { get; set; }
+        public ActiveStatusEnum? MedicalPensionStatus { get; set; }
         public string? NotActiveReason { get; set; }
     }
 }

@@ -19,7 +19,7 @@ namespace MaktabTaha.Infrastructure.Repositories
         public async Task<List<MedicalPension>> CheckCaseMedicalPension(string caseNumber)
         {
             return await _context.MedicalPension
-                .Where(x => x.CaseNumber == caseNumber && x.MedicalPensionStatus == MedicalPensionStatusEnum.Active)
+                .Where(x => x.CaseNumber == caseNumber && x.MedicalPensionStatus == ActiveStatusEnum.Active)
                 .AsNoTracking()
                 .ToListAsync();
         }
@@ -83,7 +83,7 @@ namespace MaktabTaha.Infrastructure.Repositories
                     FinishDate = x.MedicalPension.FinishDate,
                     MedicalPensionStatus = x.MedicalPension.MedicalPensionStatus == null
                     ? null
-                    : x.MedicalPension.MedicalPensionStatus == MedicalPensionStatusEnum.Active
+                    : x.MedicalPension.MedicalPensionStatus == ActiveStatusEnum.Active
                         ? "فعال"
                         : "غیر فعال"
 

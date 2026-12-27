@@ -49,10 +49,10 @@ namespace MaktabTaha.Infrastructure.Mapping.medicalPension
 
             builder.Property(x => x.MedicalPensionStatus)
                 .HasConversion(
-                     v => v == MedicalPensionStatusEnum.Active ? "فعال" : "غیرفعال",
+                     v => v == ActiveStatusEnum.Active ? "فعال" : "غیرفعال",
                      v => v == "فعال"
-                            ? MedicalPensionStatusEnum.Active
-                            : MedicalPensionStatusEnum.NotActive
+                            ? ActiveStatusEnum.Active
+                            : ActiveStatusEnum.NotActive
                             );
 
             builder.Property(x => x.NotActiveReason).HasMaxLength(200);
