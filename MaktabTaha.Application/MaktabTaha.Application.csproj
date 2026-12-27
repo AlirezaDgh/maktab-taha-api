@@ -93,6 +93,8 @@
     <Folder Include="Features\baseEntities\maritalStatus\Command\Delete\" />
     <Folder Include="Features\baseEntities\maritalStatus\Command\Update\" />
     <Folder Include="Features\baseEntities\maritalStatus\Query\Single\" />
+    <Folder Include="Features\baseEntities\medicalCostTypes\Command\" />
+    <Folder Include="Features\baseEntities\medicalCostTypes\Query\Single\" />
     <Folder Include="Features\baseEntities\nationality\Command\Create\" />
     <Folder Include="Features\baseEntities\nationality\Command\Delete\" />
     <Folder Include="Features\baseEntities\nationality\Command\Update\" />
