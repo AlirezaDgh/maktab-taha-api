@@ -18,6 +18,9 @@ namespace MaktabTaha.Application.Features.caseDonorHelps.Command.Create
 
         public int DonorId { get; set; }
 
+        public int? MedicalCostTypesId { get; set; }
+
+
         public DateTime? FromDate { get; set; }
         public DateTime? ToDate { get; set; }
     }

@@ -28,6 +28,9 @@ namespace MaktabTaha.Domain.Entites
         public int DonorId { get; set; }
         public Donor Donor { get; set; }
 
+        public int? MedicalCostTypesId { get; set; }
+        public MedicalCostTypes? MedicalCostTypes { get; set; }
+
         public DateTime? FromDate { get; set; }
         public DateTime? ToDate { get; set; }
     }

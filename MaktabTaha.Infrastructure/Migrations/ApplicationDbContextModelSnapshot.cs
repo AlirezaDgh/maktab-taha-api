@@ -1270,6 +1270,9 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("MedicalCostTypesId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("MoneyAmount")
                         .HasColumnType("decimal(18,2)");
 
@@ -1290,6 +1293,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("CaseNumber");
 
                     b.HasIndex("DonorId");
+
+                    b.HasIndex("MedicalCostTypesId");
 
                     b.HasIndex("OnvaniPageId");
 
@@ -1325,6 +1330,9 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("MedicalCostTypesId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("MoneyAmount")
                         .HasColumnType("decimal(18,2)");
 
@@ -1345,6 +1353,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("CaseNumber");
 
                     b.HasIndex("DonorId");
+
+                    b.HasIndex("MedicalCostTypesId");
 
                     b.HasIndex("RequestTypeId");
 
@@ -2804,6 +2814,11 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.MedicalCostTypes", "MedicalCostTypes")
+                        .WithMany()
+                        .HasForeignKey("MedicalCostTypesId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.HasOne("MaktabTaha.Domain.Entites.OnvaniPage", "OnvaniPage")
                         .WithMany("CaseDonorHelpsOnvani")
                         .HasForeignKey("OnvaniPageId")
@@ -2819,6 +2834,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("Case");
 
                     b.Navigation("Donor");
+
+                    b.Navigation("MedicalCostTypes");
 
                     b.Navigation("OnvaniPage");
 
@@ -2840,6 +2857,11 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.MedicalCostTypes", "MedicalCostTypes")
+                        .WithMany()
+                        .HasForeignKey("MedicalCostTypesId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.RequestType", "RequestType")
                         .WithMany()
                         .HasForeignKey("RequestTypeId")
@@ -2855,6 +2877,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("Case");
 
                     b.Navigation("Donor");
+
+                    b.Navigation("MedicalCostTypes");
 
                     b.Navigation("RequestType");
 

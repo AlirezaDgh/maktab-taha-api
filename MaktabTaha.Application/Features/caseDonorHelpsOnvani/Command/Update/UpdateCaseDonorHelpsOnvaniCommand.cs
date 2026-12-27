@@ -12,14 +12,17 @@ namespace MaktabTaha.Application.Features.caseDonorHelpsOnvani.Command.Update
     public class UpdateCaseDonorHelpsOnvaniCommand : IRequest<OperationResult<CaseDonorHelpsOnvani>>
     {
         public int Id { get; set; }
-        public string CaseNumber { get; set; }
+        public string? CaseNumber { get; set; }
 
-        public int RequestTypeId { get; set; }
+        public int? RequestTypeId { get; set; }
 
         //مبلغ
-        public decimal MoneyAmount { get; set; }
+        public decimal? MoneyAmount { get; set; }
 
-        public int DonorId { get; set; }
+        public int? DonorId { get; set; }
+
+        public int? MedicalCostTypesId { get; set; }
+
 
         public DateTime? FromDate { get; set; }
         public DateTime? ToDate { get; set; }

@@ -17,7 +17,9 @@ namespace MaktabTaha.Application.DTO_s.caseDonorHelps.List
         public decimal MoneyAmount { get; set; }
 
         public int DonorId { get; set; }
-        
+
+        public int? MedicalCostTypesId { get; set; }
+
         public DateTime? FromDate { get; set; }
         public DateTime? ToDate { get; set; }
     }

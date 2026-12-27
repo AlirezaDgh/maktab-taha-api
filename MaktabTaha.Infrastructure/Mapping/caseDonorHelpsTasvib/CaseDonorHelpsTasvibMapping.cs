@@ -43,6 +43,12 @@ namespace MaktabTaha.Infrastructure.Mapping.caseDonorHelps
                 .HasForeignKey(x => x.DonorId)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            builder.Property(x => x.MedicalCostTypesId);
+            builder.HasOne(x => x.MedicalCostTypes)
+                .WithMany()
+                .HasForeignKey(x => x.MedicalCostTypesId)
+                .OnDelete(DeleteBehavior.Cascade);
+
             builder.Property(x => x.FromDate).HasColumnType("Date");
             builder.Property(x => x.ToDate).HasColumnType("Date");
         }
